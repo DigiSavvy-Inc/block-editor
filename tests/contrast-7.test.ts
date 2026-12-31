@@ -112,6 +112,7 @@ const bubble = use(SB, '.be-selbar').background;
 const pop = use(BE, '.be-pop').background;
 const panel = use(BE, '.be-panel').background;
 const canvas = use(BE, '.be-canvas').background;
+const halo = use(BE, '.hbtn :global(svg)').filter.match(/#[0-9a-f]{6}/i)?.[0] ?? '';
 const FIELD = '.ds-block-editor :where(input, textarea, select)';
 const field = use('styles.css', FIELD);
 
@@ -145,9 +146,10 @@ const CASES: Case[] = [
 	text('link error', use(BE, '.bad'), pop),
 	text('block menu action, unavailable', use(BE, '.acts button', '.acts button:disabled'), pop),
 	text('block menu delete', use(BE, '.acts button', '.acts .danger'), pop),
-	// Block handles, placeholder and labels on the canvas (white in both themes)
-	text('block handle', use(BE, '.hbtn'), use(BE, '.be-handle').background, 3),
-	text('block handle, unavailable', use(BE, '.hbtn', '.hbtn:disabled'), use(BE, '.be-handle').background, 3),
+	// Block handles (each icon has a white edge), placeholder and labels on the canvas
+	// (white in both themes)
+	text('block handle', use(BE, '.hbtn'), halo, 3),
+	text('block handle, unavailable', use(BE, '.hbtn', '.hbtn:disabled'), halo, 3),
 	text('empty line placeholder', use(BE, '.be-doc :global(.pm-empty::before)'), canvas),
 	text('empty callout placeholder', use(BE, '.be-doc :global(.pm-empty::before)'), use(BE, '.be-doc :global(.pm-doc .pm-callout)').background),
 	text('word count', use(BE, '.be-words'), canvas),
