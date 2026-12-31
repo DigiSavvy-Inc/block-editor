@@ -1551,11 +1551,7 @@
 		display: grid;
 		grid-template-columns: repeat(2, auto);
 		gap: 2px;
-		z-index: 5;
-		/* #7: the buttons are grey on white; the plate keeps that over a coloured section or
-		   canvas backdrop (it does not show on the white canvas). */
-		background: #ffffff;
-		border-radius: var(--radius-xs);
+		z-index: 3; /* above the blocks, under the sticky toolbar (4) and its menus */
 	}
 	.hbtn {
 		display: inline-flex;
@@ -1568,6 +1564,12 @@
 		background: transparent;
 		border: none;
 		border-radius: var(--radius-xs);
+	}
+	/* #7: a white edge drawn around each icon, so the grey reads over a coloured section or
+	   canvas backdrop. It does not show on the white canvas, and unlike a filled plate it
+	   can't hide the text of the block beside or below (columns, a small section). */
+	.hbtn :global(svg) {
+		filter: drop-shadow(1.5px 0 0 #ffffff) drop-shadow(-1.5px 0 0 #ffffff) drop-shadow(0 1.5px 0 #ffffff) drop-shadow(0 -1.5px 0 #ffffff);
 	}
 	.hbtn:hover {
 		filter: none;
@@ -1808,6 +1810,7 @@
 		}
 		.be-body.editing .be-panel {
 			order: 0;
+			z-index: 3; /* beside the canvas here, so the toolbar's menus (4) can open over it */
 			box-shadow: var(--border-shadow-s);
 		}
 		.be-panel:not(.open) .panel-body {
