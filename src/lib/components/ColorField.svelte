@@ -254,7 +254,7 @@
 		width: 20px;
 		height: 20px;
 		border-radius: var(--radius-xs);
-		box-shadow: inset 0 0 0 var(--border-s) var(--neutral-4);
+		box-shadow: inset 0 0 0 var(--border-s) var(--neutral-7);
 	}
 	/* Unset: a checkerboard, like "no colour" in Gutenberg. */
 	.chip.unset {
@@ -296,11 +296,16 @@
 		padding: 0;
 		border: none;
 		border-radius: 50%;
-		box-shadow: inset 0 0 0 var(--border-s) var(--neutral-4);
+		box-shadow: inset 0 0 0 var(--border-s) var(--neutral-7);
 	}
 	.sw.on {
 		outline: 2px solid var(--text);
 		outline-offset: 2px;
+	}
+	/* Keyboard focus on the chosen swatch: its ring moves in and the focus ring goes around it. */
+	.sw.on:focus-visible {
+		box-shadow: 0 0 0 2px var(--text);
+		outline-color: var(--color-1);
 	}
 	.auto {
 		height: 24px;
@@ -333,7 +338,7 @@
 		padding: 2px;
 		border: none;
 		border-radius: var(--radius-xs);
-		box-shadow: 0 0 0 var(--border-s) var(--border);
+		box-shadow: 0 0 0 var(--border-s) var(--neutral-7);
 		background: var(--bg);
 		cursor: pointer;
 	}

@@ -17,7 +17,7 @@ npm i @digisavvy/block-editor
 Or from a git tag (builds on install):
 
 ```sh
-npm i github:DigiSavvy-Inc/block-editor#v0.5.0
+npm i github:DigiSavvy-Inc/block-editor#v0.5.1
 ```
 
 `svelte` 5 is a peer dependency. The ProseMirror packages and `marked` are installed with it.
@@ -296,6 +296,11 @@ The tokens use `:where(:root)`, so any value you set on `:root` or an ancestor o
 editor wins. Dark mode follows `prefers-color-scheme`, unless `<html data-theme="light">`
 or `<html data-theme="dark">` forces one. The editing canvas stays white in both modes,
 like the email it edits.
+
+With the default colours, text and unavailable toolbar controls have at least 4.5:1
+contrast, and the outline of a pressed button or a chosen option at least 3:1. If you
+override `--muted` or `--neutral-7`, keep them at 4.5:1 on `--surface`, `--bg` and
+`--surface-subtle`.
 
 | Group | Tokens |
 | --- | --- |

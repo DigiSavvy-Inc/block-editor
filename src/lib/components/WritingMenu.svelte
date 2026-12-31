@@ -117,6 +117,8 @@
 	.wm-seg button.on {
 		color: var(--text);
 		background: var(--surface-subtle);
+		border-radius: var(--radius-s);
+		box-shadow: inset 0 0 0 var(--border-s) var(--neutral-7);
 		font-weight: var(--weight-ui-medium);
 	}
 	.wm-switch {
