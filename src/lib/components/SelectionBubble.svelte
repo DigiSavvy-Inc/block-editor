@@ -142,10 +142,13 @@
 		background: var(--bg);
 	}
 	.sb.on {
-		box-shadow: inset 0 0 0 var(--border-s) var(--neutral-4);
+		box-shadow: inset 0 0 0 var(--border-s) var(--neutral-7);
 	}
+	/* #7: quieter by colour, not opacity. The background is set so a host page's own
+	   button:disabled:hover rule can't add a grey fill. */
 	.sb:disabled {
-		opacity: 0.4;
+		color: var(--muted);
+		background: transparent;
 		cursor: default;
 	}
 	.sep {

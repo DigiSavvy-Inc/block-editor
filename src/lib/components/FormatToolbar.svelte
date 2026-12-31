@@ -270,10 +270,13 @@
 		background: var(--bg);
 	}
 	.fb.on {
-		box-shadow: inset 0 0 0 var(--border-s) var(--neutral-4);
+		box-shadow: inset 0 0 0 var(--border-s) var(--neutral-7);
 	}
+	/* #7: quieter by colour, not opacity. The background is set so a host page's own
+	   button:disabled:hover rule can't add a grey fill. */
 	.fb:disabled {
-		opacity: 0.4;
+		color: var(--muted);
+		background: transparent;
 		cursor: default;
 	}
 	.fmt-select {
@@ -281,6 +284,12 @@
 		padding: 0 var(--space-xs);
 		font-size: var(--size-s);
 		border-radius: var(--radius-xs);
+	}
+	/* #7: browsers fade a disabled select (opacity 0.7), so set it back to 1. */
+	.fmt-select:disabled {
+		color: var(--muted);
+		background: var(--surface-subtle);
+		opacity: 1;
 	}
 	.fmt-select.type {
 		min-width: 9.5rem;
@@ -299,9 +308,10 @@
 		bottom: 4px;
 		height: 3px;
 		border-radius: 2px;
+		box-shadow: 0 0 0 1px var(--neutral-7);
 	}
 	.chip.empty {
-		box-shadow: inset 0 0 0 1px var(--border);
+		box-shadow: inset 0 0 0 1px var(--neutral-7);
 	}
 	.pop-wrap {
 		position: relative;
@@ -328,7 +338,7 @@
 		padding: 0;
 		border: none;
 		border-radius: 50%;
-		box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+		box-shadow: inset 0 0 0 1px var(--neutral-7);
 	}
 	.sw.auto {
 		background: var(--surface);
@@ -339,6 +349,11 @@
 	.sw.on {
 		outline: 2px solid var(--text);
 		outline-offset: 2px;
+	}
+	/* Keyboard focus on the chosen swatch: its ring moves in and the focus ring goes around it. */
+	.sw.on:focus-visible {
+		box-shadow: 0 0 0 2px var(--text);
+		outline-color: var(--color-1);
 	}
 	.merge {
 		display: flex;

@@ -616,9 +616,14 @@
 		padding: 0;
 		border-radius: var(--radius-s);
 		background: var(--surface);
-		box-shadow: inset 0 0 0 var(--border-s) var(--border);
+		box-shadow: inset 0 0 0 var(--border-s) var(--neutral-7);
 	}
-	.focal button.on {
+	.focal button:disabled {
+		background: var(--surface);
+		box-shadow: inset 0 0 0 var(--border-s) var(--neutral-7);
+	}
+	.focal button.on,
+	.focal button.on:disabled {
 		background: var(--btn-primary-bg);
 		box-shadow: none;
 	}
@@ -648,7 +653,7 @@
 	.fonts button.on {
 		background: var(--surface);
 		color: var(--text);
-		box-shadow: var(--shadow-s);
+		box-shadow: inset 0 0 0 var(--border-s) var(--neutral-7), var(--shadow-s);
 	}
 	.fonts {
 		display: grid;

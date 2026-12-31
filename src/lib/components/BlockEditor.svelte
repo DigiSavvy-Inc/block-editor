@@ -1039,7 +1039,7 @@
 	.seg button.on {
 		background: var(--surface);
 		color: var(--text);
-		box-shadow: var(--shadow-s);
+		box-shadow: inset 0 0 0 var(--border-s) var(--neutral-7), var(--shadow-s);
 	}
 
 	/* The canvas looks like the email: white page, the send's fonts and spacing. */
@@ -1501,8 +1501,12 @@
 		content: attr(data-placeholder);
 		float: left;
 		height: 0;
-		color: #8b949e;
+		color: #656d76;
 		pointer-events: none;
+	}
+	/* #7: on a section's own colour, follow the section's text colour. */
+	.be-doc :global(.pm-section .pm-empty::before) {
+		color: color-mix(in srgb, currentColor 80%, transparent);
 	}
 	/* A visibility rule: amber rule on the left + the condition as a small label. */
 	.be-doc :global(.pm-has-vis) {
@@ -1548,6 +1552,10 @@
 		grid-template-columns: repeat(2, auto);
 		gap: 2px;
 		z-index: 5;
+		/* #7: the buttons are grey on white; the plate keeps that over a coloured section or
+		   canvas backdrop (it does not show on the white canvas). */
+		background: #ffffff;
+		border-radius: var(--radius-xs);
 	}
 	.hbtn {
 		display: inline-flex;
@@ -1567,7 +1575,7 @@
 		color: #1f2328;
 	}
 	.hbtn:disabled {
-		opacity: 0.35;
+		color: #848d97;
 		background: transparent;
 		cursor: default;
 	}
@@ -1612,6 +1620,7 @@
 	}
 	.be-menu button.active {
 		background: var(--bg);
+		box-shadow: inset 0 0 0 var(--border-s) var(--neutral-7);
 		filter: none;
 	}
 	.mi-group {
@@ -1660,7 +1669,7 @@
 		line-height: var(--line-s);
 	}
 	.be-linkpop .tb[aria-disabled='true'] {
-		opacity: 0.45;
+		color: var(--muted);
 		cursor: not-allowed;
 	}
 	.be-linkpop .tb[aria-disabled='true']:hover {
@@ -1735,6 +1744,11 @@
 		display: grid;
 		grid-template-columns: 1fr 1fr;
 		gap: var(--space-xxs);
+	}
+	.acts button:disabled {
+		color: var(--muted);
+		background: var(--bg);
+		box-shadow: 0 0 0 var(--border-s) var(--border);
 	}
 	.acts .danger {
 		color: var(--danger);
@@ -1937,7 +1951,7 @@
 	.write-btn.on {
 		background: var(--surface);
 		color: var(--text);
-		box-shadow: 0 0 0 var(--border-s) var(--border), var(--shadow-s);
+		box-shadow: 0 0 0 var(--border-s) var(--neutral-7), var(--shadow-s);
 	}
 	.panel-tab {
 		display: none;
@@ -1970,8 +1984,15 @@
 	.be-words {
 		margin: var(--space-s) 0 0;
 		font-size: var(--size-s);
-		color: var(--muted);
+		color: #57606a; /* on the white canvas in both themes */
 		font-variant-numeric: tabular-nums;
+	}
+	/* #7: the canvas can have its own backdrop colour, so the count brings its white. */
+	.be-canvas.has-canvas .be-words {
+		background: #ffffff;
+		border-radius: var(--radius-xs);
+		width: fit-content;
+		padding: 0 var(--space-xs);
 	}
 	.be.write .be-canvas:not(.has-canvas) .be-words {
 		max-width: 720px;
@@ -2064,6 +2085,9 @@
 		background: var(--surface-subtle);
 		box-shadow: var(--border-shadow-s);
 		overflow-x: auto;
+	}
+	.be-preview .be-loading {
+		color: var(--muted);
 	}
 	.be-preview iframe {
 		max-width: 100%;

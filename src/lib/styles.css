@@ -238,8 +238,8 @@
 	color: var(--neutral-1);
 }
 .ds-block-editor :where(button:disabled, button:disabled:hover, button:disabled:active) {
-	background: var(--neutral-3);
-	color: var(--neutral-6);
+	background: var(--surface-subtle);
+	color: var(--muted);
 	box-shadow: none;
 	transform: none;
 	cursor: not-allowed;
@@ -279,13 +279,16 @@
 	color: var(--neutral-8);
 }
 .ds-block-editor :where(input:disabled, textarea:disabled, select:disabled) {
-	background: var(--neutral-3);
-	color: var(--neutral-6);
+	background: var(--surface-subtle);
+	color: var(--muted);
+	opacity: 1;
 	box-shadow: 0 0 0 var(--border-s) var(--neutral-4-transparent);
 	cursor: not-allowed;
 }
-.ds-block-editor :where(input::placeholder, textarea::placeholder) {
-	color: var(--neutral-6);
+/* Outside :where(), which cannot hold a pseudo-element. */
+.ds-block-editor :where(input, textarea)::placeholder {
+	color: var(--muted);
+	opacity: 1;
 }
 .ds-block-editor :where(input[type='checkbox'], input[type='radio']) {
 	padding: 0;
